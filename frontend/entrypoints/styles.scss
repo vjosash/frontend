@@ -1,0 +1,41 @@
+@import "../../styles/general/brand-variables";
+
+:root {
+  --transition-default: all 0.4s ease-out;
+  --button-hover-bg-color: #FFFFFF;
+}
+
+.dy-button--loading {
+  background-color: var(--button-hover-bg-color);
+  color: var(--button-hover-bg-color);
+  transition: none;
+  position: relative;
+}
+
+.dy-button--loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 0;
+  left: -8px;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  border: 4px solid transparent;
+  border-top-color: var(--button-hover-bg-color);
+  border-radius: 50%;
+  animation: button-loading-spinner 1s ease infinite;
+}
+
+
+
+@keyframes button-loading-spinner {
+  from {
+    transform: rotate(0turn);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
